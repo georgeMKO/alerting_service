@@ -1,0 +1,41 @@
+syntax = "proto3";
+package alerting;
+
+option go_package = "alerting_service/pb;pb";
+
+message Alert {
+  string id = 1;
+  string rule_id = 2;
+  string message = 3;
+  string status = 4; // e.g., "triggered", "acknowledged"
+  int64 ts = 5;
+}
+
+message TriggerRequest {
+  string rule_id = 1;
+  string message = 2;
+}
+
+message TriggerResponse {
+  Alert alert = 1;
+}
+
+message ListAlertsRequest {}
+
+message ListAlertsResponse {
+  repeated Alert alerts = 1;
+}
+
+message AcknowledgeRequest {
+  string alert_id = 1;
+}
+
+message AcknowledgeResponse {
+  Alert alert = 1;
+}
+
+service Alerting {
+  rpc TriggerAlert(TriggerRequest) returns (TriggerResponse);
+  rpc ListAlerts(ListAlertsRequest) returns (ListAlertsResponse);
+  rpc AcknowledgeAlert(AcknowledgeRequest) returns (AcknowledgeResponse);
+}
